@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>シャドバWB 第10弾環境 対面早見表</title>
+  <meta name="description" content="Shadowverse: Worlds Beyond 第10弾環境 対面早見表（セフィーウィッチ中心・片手確認用）">
+  <meta name="theme-color" content="#0d1017">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header" id="site-header">
+      <div class="header-top">
+        <div class="title-block">
+          <p class="expansion-tag" id="expansion-tag">読み込み中…</p>
+          <h1 class="site-title" id="site-title">シャドバWB 対面早見表</h1>
+          <p class="site-subtitle" id="site-subtitle"></p>
+        </div>
+        <a class="notebook-btn" id="notebook-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          <span class="notebook-btn-label">NotebookLM</span>
+          <span class="notebook-btn-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <section class="essentials-panel" aria-label="環境・自デッキ要点">
+        <div class="tier1-row">
+          <span class="section-kicker">Tier 1</span>
+          <div class="tier1-list" id="tier1-list"></div>
+        </div>
+
+        <div class="essentials-grid">
+          <div class="essentials-block">
+            <h2 class="essentials-heading" id="mydeck-plan-heading">勝ち筋</h2>
+            <ul class="compact-list" id="mydeck-plan"></ul>
+          </div>
+          <div class="essentials-block">
+            <h2 class="essentials-heading">マリガン基準</h2>
+            <ul class="compact-list" id="mydeck-mulligan"></ul>
+          </div>
+        </div>
+
+        <details class="decklist-accordion" id="decklist-accordion">
+          <summary class="decklist-summary">
+            <span class="decklist-summary-title">
+              <span id="mydeck-name">自分のデッキ</span>
+              <span class="decklist-total" id="mydeck-total"></span>
+            </span>
+            <span class="accordion-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="decklist-body">
+            <ul class="deck-cards" id="mydeck-cards"></ul>
+            <div class="decklist-footer" id="mydeck-portal-wrap" hidden>
+              <a class="portal-link" id="mydeck-portal-link" href="#" target="_blank" rel="noopener noreferrer">公式デッキポータルで見る ↗</a>
+            </div>
+          </div>
+        </details>
+      </section>
+    </header>
+
+    <div class="controls-bar" role="search" aria-label="対面フィルタ">
+      <div class="chip-scroll" id="class-chips" role="group" aria-label="クラスで絞り込み"></div>
+      <div class="search-row">
+        <label class="sr-only" for="deck-search">デッキ名で検索</label>
+        <div class="search-input-wrap">
+          <input
+            type="search"
+            id="deck-search"
+            class="search-input"
+            placeholder="デッキ名・キーカードで検索"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+          <button type="button" id="search-clear" class="search-clear" aria-label="検索をクリア" hidden>×</button>
+        </div>
+        <span class="result-count" id="result-count" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <main class="matchup-main" id="matchup-main">
+      <div class="matchup-list" id="matchup-list"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-message">条件に一致する対面がありません。</p>
+        <button type="button" class="reset-btn" id="reset-filters">絞り込みをリセット</button>
+      </div>
+      <div class="error-state" id="error-state" hidden>
+        <p class="empty-message" id="error-message">data.json の読み込みに失敗しました。</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>ファンメイドの非公式ガイド。カード画像は <a href="https://sva.hypd.asia" target="_blank" rel="noopener noreferrer">WBArts</a> へのリンク表示です。</p>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
