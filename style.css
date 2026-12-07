@@ -233,6 +233,110 @@ a:hover {
   background: #232c40;
 }
 
+/* Active deck switcher */
+.deck-switcher-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.switcher-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.deck-switcher {
+  display: inline-flex;
+  flex: 1;
+  min-width: 220px;
+  max-width: 360px;
+  padding: 3px;
+  gap: 4px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.deck-switch-btn {
+  flex: 1;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.deck-switch-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.deck-switch-btn.is-active[data-deck="sephie"] {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+  color: #ffeaad;
+}
+
+.deck-switch-btn.is-active[data-deck="tempo"] {
+  background: rgba(82, 196, 124, 0.16);
+  border-color: rgba(82, 196, 124, 0.65);
+  color: #b4f5cb;
+}
+
+/* Tempo deck variant chips */
+.variant-switcher {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.variant-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.variant-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.variant-chip.is-active {
+  background: rgba(82, 196, 124, 0.16);
+  border-color: rgba(82, 196, 124, 0.65);
+  color: #b4f5cb;
+}
+
 .essentials-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -275,6 +379,11 @@ a:hover {
   padding-top: var(--space-2);
 }
 
+.variant-switcher:not([hidden]) + .decklist-accordion {
+  border-top: 0;
+  padding-top: 0;
+}
+
 .decklist-summary {
   list-style: none;
   display: flex;
@@ -295,10 +404,24 @@ a:hover {
 }
 
 .decklist-summary-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.decklist-summary-main {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.decklist-note {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.35;
 }
 
 .decklist-total {
@@ -395,6 +518,30 @@ a:hover {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--accent-gold);
+}
+
+.decklist-empty {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.decklist-empty-msg {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.decklist-empty-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.82rem;
 }
 
 .decklist-footer {
@@ -833,6 +980,32 @@ details[open] > summary .accordion-chevron::before {
 
 .judgment-box.is-sephie .detail-label {
   color: var(--accent-gold);
+}
+
+.judgment-box.is-tempo {
+  background: rgba(82, 196, 124, 0.08);
+  border-color: rgba(82, 196, 124, 0.42);
+}
+
+.judgment-box.is-tempo .detail-label {
+  color: #7cecc0;
+}
+
+.judgment-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.judgment-head .detail-label {
+  margin: 0;
+}
+
+.evidence-badge.is-compact {
+  font-size: 0.68rem;
+  padding: 1px 6px;
 }
 
 .judgment-text {

@@ -14,7 +14,16 @@
 
     // エルフ
     "ティア": "https://sva.hypd.asia/data/thumbs-400/108141200.webp",
+    "エターナルクリスタリア・ティア": "https://sva.hypd.asia/data/thumbs-400/108141200.webp",
     "セタス＆メイシア": "https://sva.hypd.asia/data/thumbs-400/108141100.webp",
+    "離合の有終・セタス＆メイシア": "https://sva.hypd.asia/data/thumbs-400/108141100.webp",
+    "自然の妖精姫・アリア": "https://sva.hypd.asia/data/thumbs-400/101141100.webp",
+    "煙管の咎人・マガチヨ": "https://sva.hypd.asia/data/thumbs-400/109141100.webp",
+    "虫風花・ミロク": "https://sva.hypd.asia/data/thumbs-400/105141200.webp",
+    "煌撃の戦士・ベイル": "https://sva.hypd.asia/data/thumbs-400/101131300.webp",
+    "フォレストシバルリー・シンシア": "https://sva.hypd.asia/data/thumbs-400/102131100.webp",
+    "太古の妖精・ルフレ": "https://sva.hypd.asia/data/thumbs-400/108121100.webp",
+    "鳥獣の述懐": "https://sva.hypd.asia/data/thumbs-400/110123100.webp",
     "ローフラッド": "https://sva.hypd.asia/data/thumbs-400/105141100.webp",
     "ダストデイズ": "https://sva.hypd.asia/data/thumbs-400/107141100.webp",
 
@@ -88,6 +97,8 @@
 
   const state = {
     data: null,
+    activeDeck: "sephie",
+    selectedTempoVariant: 0,
     selectedClass: "全て",
     query: "",
   };
@@ -98,12 +109,17 @@
     siteSubtitle: document.getElementById("site-subtitle"),
     notebookLink: document.getElementById("notebook-link"),
     tier1List: document.getElementById("tier1-list"),
+    deckSwitcher: document.getElementById("deck-switcher"),
     mydeckPlanHeading: document.getElementById("mydeck-plan-heading"),
     mydeckPlan: document.getElementById("mydeck-plan"),
     mydeckMulligan: document.getElementById("mydeck-mulligan"),
+    tempoVariants: document.getElementById("tempo-variants"),
     mydeckName: document.getElementById("mydeck-name"),
     mydeckTotal: document.getElementById("mydeck-total"),
+    mydeckNote: document.getElementById("mydeck-note"),
     mydeckCards: document.getElementById("mydeck-cards"),
+    mydeckEmpty: document.getElementById("mydeck-empty"),
+    mydeckEmptySources: document.getElementById("mydeck-empty-sources"),
     mydeckPortalWrap: document.getElementById("mydeck-portal-wrap"),
     mydeckPortalLink: document.getElementById("mydeck-portal-link"),
     classChips: document.getElementById("class-chips"),
@@ -174,32 +190,29 @@
       el.tier1List.appendChild(btn);
     });
 
-    const myDeck = data.myDeck || {};
-    el.mydeckPlanHeading.textContent = `${myDeck.name || "自分のデッキ"}の勝ち筋`;
-    el.mydeckName.textContent = `${myDeck.name || "自分のデッキ"} カードリスト`;
+    renderDeckSwitcher();
+    renderMyDeck();
+  }
 
-    el.mydeckPlan.innerHTML = "";
-    (myDeck.plan || []).slice(0, 4).forEach((line) => {
-      const li = document.createElement("li");
-      li.textContent = line;
-      el.mydeckPlan.appendChild(li);
+  function renderDeckSwitcher() {
+    if (!el.deckSwitcher) return;
+    el.deckSwitcher.querySelectorAll(".deck-switch-btn").forEach((btn) => {
+      const isActive = btn.dataset.deck === state.activeDeck;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
     });
+  }
 
-    el.mydeckMulligan.innerHTML = "";
-    (myDeck.mulligan || []).forEach((line) => {
-      const li = document.createElement("li");
-      li.textContent = line;
-      el.mydeckMulligan.appendChild(li);
-    });
-
-    // Deck cards sorted by cost ascending
-    const sortedCards = [...(myDeck.cards || [])].sort(
+  function renderDeckCards(cards) {
+    const sortedCards = [...(cards || [])].sort(
       (a, b) => (a.cost ?? 0) - (b.cost ?? 0)
     );
     const totalCount = sortedCards.reduce((sum, c) => sum + (c.count || 0), 0);
     el.mydeckTotal.textContent = `${totalCount}枚`;
+    el.mydeckTotal.hidden = false;
 
     el.mydeckCards.innerHTML = "";
+    el.mydeckCards.hidden = false;
     sortedCards.forEach((card) => {
       const li = document.createElement("li");
       li.className = `deck-card-row${card.key ? " is-key" : ""}`;
@@ -231,10 +244,121 @@
 
       el.mydeckCards.appendChild(li);
     });
+  }
+
+  function renderMyDeck() {
+    if (!state.data) return;
+
+    if (state.activeDeck === "tempo" && state.data.tempoDeck) {
+      const tempoDeck = state.data.tempoDeck;
+      const variants = tempoDeck.variants || [];
+      if (state.selectedTempoVariant >= variants.length) {
+        state.selectedTempoVariant = 0;
+      }
+      const variant = variants[state.selectedTempoVariant] || {};
+
+      el.mydeckPlanHeading.textContent = `${tempoDeck.name || "テンポエルフ"}の勝ち筋`;
+
+      el.mydeckPlan.innerHTML = "";
+      (variant.plan || []).slice(0, 4).forEach((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        el.mydeckPlan.appendChild(li);
+      });
+
+      el.mydeckMulligan.innerHTML = "";
+      (variant.mulligan || []).forEach((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        el.mydeckMulligan.appendChild(li);
+      });
+
+      el.tempoVariants.innerHTML = "";
+      if (variants.length > 0) {
+        variants.forEach((v, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isActive = idx === state.selectedTempoVariant;
+          btn.className = `variant-chip${isActive ? " is-active" : ""}`;
+          btn.setAttribute("aria-pressed", String(isActive));
+          btn.textContent = v.label || `型${idx + 1}`;
+          btn.addEventListener("click", () => {
+            if (state.selectedTempoVariant === idx) return;
+            state.selectedTempoVariant = idx;
+            renderMyDeck();
+          });
+          el.tempoVariants.appendChild(btn);
+        });
+        el.tempoVariants.hidden = false;
+      } else {
+        el.tempoVariants.hidden = true;
+      }
+
+      el.mydeckName.textContent = variant.label || tempoDeck.name || "テンポエルフ";
+      if (variant.note) {
+        el.mydeckNote.textContent = variant.note;
+        el.mydeckNote.hidden = false;
+      } else {
+        el.mydeckNote.textContent = "";
+        el.mydeckNote.hidden = true;
+      }
+
+      const cards = variant.cards || [];
+      if (cards.length > 0) {
+        renderDeckCards(cards);
+        el.mydeckEmpty.hidden = true;
+      } else {
+        el.mydeckCards.innerHTML = "";
+        el.mydeckCards.hidden = true;
+        el.mydeckTotal.textContent = "";
+        el.mydeckTotal.hidden = true;
+
+        el.mydeckEmptySources.innerHTML = "";
+        (tempoDeck.sources || []).forEach((src) => {
+          const a = document.createElement("a");
+          a.className = "portal-link";
+          a.href = src.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = `${src.title} ↗`;
+          el.mydeckEmptySources.appendChild(a);
+        });
+        el.mydeckEmpty.hidden = false;
+      }
+
+      el.mydeckPortalWrap.hidden = true;
+      return;
+    }
+
+    const myDeck = state.data.myDeck || {};
+    el.mydeckPlanHeading.textContent = `${myDeck.name || "自分のデッキ"}の勝ち筋`;
+    el.mydeckName.textContent = `${myDeck.name || "自分のデッキ"} カードリスト`;
+    el.mydeckNote.textContent = "";
+    el.mydeckNote.hidden = true;
+    el.tempoVariants.hidden = true;
+    el.mydeckEmpty.hidden = true;
+
+    el.mydeckPlan.innerHTML = "";
+    (myDeck.plan || []).slice(0, 4).forEach((line) => {
+      const li = document.createElement("li");
+      li.textContent = line;
+      el.mydeckPlan.appendChild(li);
+    });
+
+    el.mydeckMulligan.innerHTML = "";
+    (myDeck.mulligan || []).forEach((line) => {
+      const li = document.createElement("li");
+      li.textContent = line;
+      el.mydeckMulligan.appendChild(li);
+    });
+
+    renderDeckCards(myDeck.cards || []);
 
     if (myDeck.portalUrl) {
       el.mydeckPortalLink.href = myDeck.portalUrl;
       el.mydeckPortalWrap.hidden = false;
+    } else {
+      el.mydeckPortalWrap.hidden = true;
     }
   }
 
@@ -426,12 +550,37 @@
       judgmentGrid.appendChild(gBox);
     }
 
-    if (m.sephie) {
+    if (state.activeDeck === "tempo") {
+      if (m.tempo) {
+        const tBox = document.createElement("div");
+        tBox.className = "judgment-box is-tempo";
+        const tHead = document.createElement("div");
+        tHead.className = "judgment-head";
+        const tLabel = document.createElement("h3");
+        tLabel.className = "detail-label";
+        tLabel.textContent = "使う側メモ（テンポエルフ）";
+        tHead.appendChild(tLabel);
+
+        if (m.tempoEvidence) {
+          const ev = document.createElement("span");
+          ev.className = `evidence-badge is-compact${m.tempoEvidence === "単一ソース" ? " evidence-single" : ""}`;
+          ev.textContent = m.tempoEvidence;
+          tHead.appendChild(ev);
+        }
+
+        const tText = document.createElement("p");
+        tText.className = "judgment-text";
+        tText.textContent = m.tempo;
+        tBox.appendChild(tHead);
+        tBox.appendChild(tText);
+        judgmentGrid.appendChild(tBox);
+      }
+    } else if (m.sephie) {
       const sBox = document.createElement("div");
       sBox.className = "judgment-box is-sephie";
       const sLabel = document.createElement("h3");
       sLabel.className = "detail-label";
-      sLabel.textContent = "セフィー時";
+      sLabel.textContent = "使う側メモ（セフィーウィッチ）";
       const sText = document.createElement("p");
       sText.className = "judgment-text";
       sText.textContent = m.sephie;
@@ -482,12 +631,21 @@
 
   function renderMatchups() {
     if (!state.data) return;
+    const openIds = new Set(
+      Array.from(el.matchupList.querySelectorAll("details.matchup-card[open]"))
+        .map((node) => node.dataset.id)
+        .filter(Boolean)
+    );
     const all = state.data.matchups || [];
     const filtered = all.filter(matchesFilter);
 
     el.matchupList.innerHTML = "";
     filtered.forEach((m) => {
-      el.matchupList.appendChild(buildMatchupCard(m));
+      const card = buildMatchupCard(m);
+      if (m.id && openIds.has(m.id)) {
+        card.open = true;
+      }
+      el.matchupList.appendChild(card);
     });
 
     const isFiltered = state.selectedClass !== "全て" || state.query.trim() !== "";
@@ -498,6 +656,19 @@
   }
 
   function bindEvents() {
+    if (el.deckSwitcher) {
+      el.deckSwitcher.addEventListener("click", (event) => {
+        const btn = event.target.closest(".deck-switch-btn");
+        if (!btn) return;
+        const nextDeck = btn.dataset.deck;
+        if (!nextDeck || nextDeck === state.activeDeck) return;
+        state.activeDeck = nextDeck;
+        renderDeckSwitcher();
+        renderMyDeck();
+        renderMatchups();
+      });
+    }
+
     el.deckSearch.addEventListener("input", () => {
       state.query = el.deckSearch.value;
       el.searchClear.hidden = state.query.length === 0;

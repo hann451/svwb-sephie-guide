@@ -29,6 +29,20 @@
           <div class="tier1-list" id="tier1-list"></div>
         </div>
 
+        <div class="deck-switcher-row">
+          <span class="switcher-label">使うデッキ</span>
+          <div class="deck-switcher" id="deck-switcher" role="group" aria-label="使うデッキ">
+            <button type="button" class="deck-switch-btn is-active" data-deck="sephie" aria-pressed="true">
+              <span class="class-dot" style="background: var(--cls-witch)" aria-hidden="true"></span>
+              <span>セフィーウィッチ</span>
+            </button>
+            <button type="button" class="deck-switch-btn" data-deck="tempo" aria-pressed="false">
+              <span class="class-dot" style="background: var(--cls-elf)" aria-hidden="true"></span>
+              <span>テンポエルフ</span>
+            </button>
+          </div>
+        </div>
+
         <div class="essentials-grid">
           <div class="essentials-block">
             <h2 class="essentials-heading" id="mydeck-plan-heading">勝ち筋</h2>
@@ -40,16 +54,25 @@
           </div>
         </div>
 
+        <div class="variant-switcher" id="tempo-variants" role="group" aria-label="テンポエルフ構築バリアント" hidden></div>
+
         <details class="decklist-accordion" id="decklist-accordion">
           <summary class="decklist-summary">
             <span class="decklist-summary-title">
-              <span id="mydeck-name">自分のデッキ</span>
-              <span class="decklist-total" id="mydeck-total"></span>
+              <span class="decklist-summary-main">
+                <span id="mydeck-name">自分のデッキ</span>
+                <span class="decklist-total" id="mydeck-total"></span>
+              </span>
+              <span class="decklist-note" id="mydeck-note" hidden></span>
             </span>
             <span class="accordion-chevron" aria-hidden="true"></span>
           </summary>
           <div class="decklist-body">
             <ul class="deck-cards" id="mydeck-cards"></ul>
+            <div class="decklist-empty" id="mydeck-empty" hidden>
+              <p class="decklist-empty-msg">レシピはガイド参照</p>
+              <div class="decklist-empty-sources" id="mydeck-empty-sources"></div>
+            </div>
             <div class="decklist-footer" id="mydeck-portal-wrap" hidden>
               <a class="portal-link" id="mydeck-portal-link" href="#" target="_blank" rel="noopener noreferrer">公式デッキポータルで見る ↗</a>
             </div>
