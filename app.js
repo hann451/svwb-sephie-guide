@@ -54,6 +54,24 @@
     "大遊戯世界": "https://sva.hypd.asia/data/thumbs-400/105032100.webp",
     "鋼鉄の微睡み": "https://sva.hypd.asia/data/thumbs-400/108333100.webp",
     "心酔の研究者": "https://sva.hypd.asia/data/thumbs-400/109321100.webp",
+    "ストームブラスト": "https://sva.hypd.asia/data/thumbs-400/101313200.webp",
+    "過剰反応": "https://sva.hypd.asia/data/thumbs-400/109313100.webp",
+    "没入の実験体": "https://sva.hypd.asia/data/thumbs-400/109311100.webp",
+    "相承の意思": "https://sva.hypd.asia/data/thumbs-400/108033100.webp",
+    "睦まやかな団欒": "https://sva.hypd.asia/data/thumbs-400/108323100.webp",
+    "マナリアスクリプター・ティコ": "https://sva.hypd.asia/data/thumbs-400/108331100.webp",
+    "人らしい愛": "https://sva.hypd.asia/data/thumbs-400/109323100.webp",
+    "魔恋の慕情・シイム": "https://sva.hypd.asia/data/thumbs-400/106341100.webp",
+    "恍惚の才媛": "https://sva.hypd.asia/data/thumbs-400/109331100.webp",
+    "烏ノ涅": "https://sva.hypd.asia/data/thumbs-400/109333100.webp",
+
+    // エルフ（自デッキ追加分）
+    "純粋なるウォーターフェアリー": "https://sva.hypd.asia/data/thumbs-400/101121200.webp",
+    "妖精の招集": "https://sva.hypd.asia/data/thumbs-400/101113100.webp",
+    "ヘレティックハーミット・シトラス": "https://sva.hypd.asia/data/thumbs-400/108111200.webp",
+    "不殺の継承者・クルル": "https://sva.hypd.asia/data/thumbs-400/103141100.webp",
+    "薫交の天宮・バックウッド": "https://sva.hypd.asia/data/thumbs-400/101131200.webp",
+    "水鏡の信頼": "https://sva.hypd.asia/data/thumbs-400/108133100.webp",
 
     // ネメシス
     "ランペイジ": "https://sva.hypd.asia/data/thumbs-400/110741100.webp",
@@ -90,6 +108,7 @@
 
   const FAVOR_CLASS = {
     "有利": "favor-good",
+    "不利": "favor-bad",
     "未確認": "favor-unknown",
     "諸説あり": "favor-mixed",
     "五分": "favor-even",
@@ -223,14 +242,12 @@
       cost.setAttribute("aria-label", `コスト${card.cost}`);
       li.appendChild(cost);
 
-      if (card.key) {
-        const thumb = createThumb(
-          card.name,
-          "deck-card-thumb-wrap",
-          "deck-card-thumb"
-        );
-        if (thumb) li.appendChild(thumb);
-      }
+      const thumb = createThumb(
+        card.name,
+        "deck-card-thumb-wrap",
+        "deck-card-thumb"
+      );
+      if (thumb) li.appendChild(thumb);
 
       const name = document.createElement("span");
       name.className = "deck-card-name";

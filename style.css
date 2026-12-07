@@ -31,6 +31,10 @@
   --favor-unknown-fg: #c2cce0;
   --favor-unknown-bd: #3d475c;
 
+  --favor-bad-bg: #3d1a1a;
+  --favor-bad-fg: #ff9d8a;
+  --favor-bad-bd: #7a3535;
+
   /* Class accent colors */
   --cls-elf: #52c47c;
   --cls-royal: #e5b84b;
@@ -486,12 +490,16 @@ a:hover {
 
 .deck-card-thumb-wrap {
   flex-shrink: 0;
-  width: 30px;
-  height: 36px;
-  border-radius: 4px;
+  width: 34px;
+  height: 42px;
+  border-radius: 5px;
   overflow: hidden;
-  border: 1px solid var(--accent-gold-border);
+  border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
+}
+
+.deck-card-row.is-key .deck-card-thumb-wrap {
+  border-color: var(--accent-gold-border);
 }
 
 .deck-card-thumb {
@@ -803,6 +811,12 @@ a:hover {
   border-color: var(--favor-unknown-bd);
 }
 
+.favor-bad {
+  background: var(--favor-bad-bg);
+  color: var(--favor-bad-fg);
+  border-color: var(--favor-bad-bd);
+}
+
 .evidence-badge {
   font-size: 0.72rem;
   font-weight: 600;
@@ -831,13 +845,14 @@ a:hover {
 }
 
 .keycard-thumb-wrap {
-  width: 42px;
-  height: 51px;
-  border-radius: 5px;
+  width: 48px;
+  height: 58px;
+  border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
   flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 .keycard-thumb {
